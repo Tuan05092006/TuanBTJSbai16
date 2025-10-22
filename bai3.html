@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Bài tập 3 - Duyệt và sửa nội dung</title>
+	<style>
+		body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f7f9fa}
+		.container{padding:24px}
+		.stage{
+			background:#d7c6bf;
+            width:100vw;
+            height:100vh;
+            position:absolute;
+			display:flex;
+			align-items:center;
+			justify-content:center;
+		}
+		.center{
+			text-align:center;
+		}
+		.center p{
+			margin:6px 0;
+			color:#123a44;
+			font-size:14px;
+		}
+		.btn{
+			margin-top:10px;
+			padding:8px 12px;
+			background:#123a44;
+			color:#fff;
+			border:0;
+			border-radius:4px;
+			cursor:pointer;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<!-- tiêu đề đã bị xóa -->
+
+		<div class="stage" id="stage">
+			<div class="center">
+				<p>Đoạn 1</p>
+				<p>Đoạn 2</p>
+
+				<button class="btn" id="editBtn" onclick="editText()">Sửa văn bản</button>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		function editText() {
+			var container = document.getElementById('stage');
+			function traverse(node) {
+				node.childNodes.forEach(function(child){
+					// nếu là text node thì sửa nội dung (bỏ qua text rỗng)
+					if (child.nodeType === 3) {
+						var txt = child.textContent;
+						if (txt.trim() && !txt.trim().endsWith('(đã sửa)')) {
+							child.textContent = txt + ' (đã sửa)';
+						}
+					}
+					// nếu là element và không phải nút thì tiếp tục duyệt
+					else if (child.nodeType === 1 && child.tagName !== 'BUTTON') {
+						traverse(child);
+					}
+				});
+			}
+			traverse(container);
+		}
+		// thêm lại hàm đổi màu nền
+		function applyColor() {
+			var color = document.getElementById('colorPicker').value;
+			document.body.style.backgroundColor = color;
+			// không đổi màu nền vùng .stage
+		}
+	</script>
+</body>
+</html>
